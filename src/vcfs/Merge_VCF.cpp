@@ -639,23 +639,14 @@ std::vector<strvcfentry> parse_vcf(std::string & filename, int min_svs) {
 	//char*buffer = new char[buffer_size];
 
 	std::string buffer;
-	std::ifstream myfile;
 
-	myfile.open(filename.c_str(), std::ifstream::in);
-	if (!myfile.good()) {
-		std::cout << "Annotation Parser: could not open file: " << filename.c_str() << std::endl;
-		exit(0);
-	}
-	/*std::string buffer; There seems to be some problem with the parsing!
 	 GzipStreamBuf gzbuf(filename.c_str());
 	 std::istream myfile(&gzbuf);
-
-	 myfile.open(filename.c_str(), std::ifstream::in);
 
 	 if (!myfile.good()) {
 	 std::cerr << "VCF Parser: could not open file: " << filename.c_str() << " " << strerror(errno) << std::endl;
 	 exit(EXIT_FAILURE);
-	 }*/
+	 }
 
 	std::vector<strvcfentry> calls;
 	getline(myfile, buffer);
